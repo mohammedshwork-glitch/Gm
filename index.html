@@ -88,7 +88,7 @@ input{width:100%;font:inherit;font-size:17px;padding:12px;border:2px solid var(-
     <h1>رسائل الصندوق</h1>
     <form class="card" id="pinForm">
       <label for="pin">الرقم السري للإدارة</label>
-      <input id="pin" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" required>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" required>
       <button class="full" type="submit">دخول</button>
       <div id="pinMsg"></div>
     </form>
@@ -136,7 +136,7 @@ const firebaseConfig = {
   messagingSenderId: "189931830455",
   appId: "1:189931830455:web:36e331eee576e9bf21a132"
 };
-const ADMIN_PIN = "mmmm";   // الرقم السري للإدارة – غيّره
+const ADMIN_PIN = "0505";   // الرقم السري للإدارة – غيّره
 const COL = "gm_feedback";
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -217,7 +217,7 @@ function admin() {
     known = ids; render();
   }, () => say("pinMsg", "تعذر تحميل الرسائل. تأكد من قواعد Firebase."));
 }
-$("pinForm").addEventListener("submit", e => { e.preventDefault(); if ($("pin").value.trim().toLowerCase() === ADMIN_PIN) { store.set("gm_admin", "1"); $("pin").value = ""; admin(); } else say("pinMsg", "الرقم السري غلط."); });
+$("pinForm").addEventListener("submit", e => { e.preventDefault(); if (digits($("pin").value) === ADMIN_PIN) { store.set("gm_admin", "1"); $("pin").value = ""; admin(); } else say("pinMsg", "الرقم السري غلط."); });
 $("logout").onclick = () => { store.del("gm_admin"); location.reload(); };
 document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); render(); });
 $("sndBtn").onclick = () => { try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); } catch (e) {} sound = true; beep(); $("sndBtn").textContent = "✓ التنبيه شغال"; };
