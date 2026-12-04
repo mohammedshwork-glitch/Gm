@@ -98,7 +98,9 @@ input{width:100%;font:inherit;font-size:17px;padding:12px;border:2px solid var(-
         <button type="button" class="ghost sm" data-f="new" aria-pressed="true">الجديدة</button>
         <button type="button" class="ghost sm" data-f="all" aria-pressed="false">الكل</button>
         <button type="button" class="ghost sm" data-f="شكوى" aria-pressed="false">😟 شكاوي</button>
+        <button type="button" class="ghost sm" data-f="ملاحظة" aria-pressed="false">📝 ملاحظات</button>
         <button type="button" class="ghost sm" data-f="اقتراح" aria-pressed="false">💡 اقتراحات</button>
+        <button type="button" class="ghost sm" data-f="شكر" aria-pressed="false">💐 شكر</button>
         <button type="button" class="ghost sm" id="sndBtn">🔔 تنبيه صوتي</button>
       </div>
       <div id="list"></div>
@@ -184,7 +186,7 @@ $("fbAgain").onclick = () => { show("fbDone", false); show("fbForm", true); };
 /* ===== الإدارة ===== */
 let started = false, rows = [], filter = "new", known = null, sound = false, ctx = null;
 function beep() { try { if (!ctx) return; const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 1320; g.gain.setValueAtTime(.6, ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .6); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + .6); } catch (e) {} }
-function fmt(t) { try { const d = t.toDate(); return d.toLocaleDateString("ar-SA-u-nu-latn", { day: "numeric", month: "short" }) + " – " + d.toLocaleTimeString("ar-SA-u-nu-latn", { hour: "numeric", minute: "2-digit" }); } catch (e) { return "الآن"; } }
+function fmt(t) { try { const d = t.toDate(); return d.toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "short" }) + " – " + d.toLocaleTimeString("ar-SA-u-ca-gregory-nu-latn", { hour: "numeric", minute: "2-digit" }); } catch (e) { return "الآن"; } }
 function render() {
   const list = rows.filter(r => filter === "all" ? true : filter === "new" ? !r.read : r.type === filter);
   const nNew = rows.filter(r => !r.read).length;
